@@ -1,0 +1,232 @@
+22:45:41 | Starting Parallel Hill Climber
+22:45:41 |   Population: 10
+22:45:41 |   Generations: 200
+22:45:41 |   Output: results/hill_climber_20260305_224541
+22:45:41 | --------------------------------------------------
+23:08:10 | Gen   1 | Best: 1.9958 | Mean: 1.6463 | Improvements: 3
+23:10:55 | Gen   2 | Best: 1.9958 | Mean: 1.7297 | Improvements: 3
+23:14:02 | Gen   3 | Best: 1.9958 | Mean: 1.8202 | Improvements: 3
+23:17:06 | Gen   4 | Best: 1.9958 | Mean: 1.8202 | Improvements: 0
+23:20:11 | Gen   5 | Best: 1.9958 | Mean: 1.8234 | Improvements: 1
+23:23:17 | Gen   6 | Best: 1.9958 | Mean: 1.8621 | Improvements: 2
+23:26:26 | Gen   7 | Best: 1.9958 | Mean: 1.8621 | Improvements: 0
+23:29:36 | Gen   8 | Best: 1.9958 | Mean: 1.8641 | Improvements: 1
+23:32:41 | Gen   9 | Best: 1.9958 | Mean: 1.8817 | Improvements: 2
+23:35:29 | Gen  10 | Best: 1.9958 | Mean: 1.8817 | Improvements: 0
+23:35:29 |   -> Saved checkpoint
+23:38:09 | Gen  11 | Best: 1.9958 | Mean: 1.8817 | Improvements: 0
+23:40:52 | Gen  12 | Best: 1.9958 | Mean: 1.9023 | Improvements: 1
+23:43:34 | Gen  13 | Best: 1.9958 | Mean: 1.9023 | Improvements: 0
+23:46:22 | Gen  14 | Best: 1.9958 | Mean: 1.9089 | Improvements: 1
+23:49:00 | Gen  15 | Best: 1.9958 | Mean: 1.9120 | Improvements: 1
+23:51:34 | Gen  16 | Best: 1.9958 | Mean: 1.9120 | Improvements: 0
+23:54:09 | Gen  17 | Best: 1.9958 | Mean: 1.9120 | Improvements: 0
+23:56:44 | Gen  18 | Best: 1.9958 | Mean: 1.9176 | Improvements: 1
+23:59:19 | Gen  19 | Best: 1.9958 | Mean: 1.9176 | Improvements: 0
+00:01:53 | Gen  20 | Best: 1.9958 | Mean: 1.9269 | Improvements: 1
+00:01:53 |   -> Saved checkpoint
+00:04:30 | Gen  21 | Best: 1.9958 | Mean: 1.9269 | Improvements: 0
+00:07:06 | Gen  22 | Best: 1.9958 | Mean: 1.9269 | Improvements: 0
+00:09:42 | Gen  23 | Best: 1.9958 | Mean: 1.9283 | Improvements: 1
+00:12:20 | Gen  24 | Best: 1.9958 | Mean: 1.9351 | Improvements: 1
+00:14:57 | Gen  25 | Best: 1.9958 | Mean: 1.9351 | Improvements: 0
+00:17:32 | Gen  26 | Best: 1.9958 | Mean: 1.9366 | Improvements: 1
+00:20:10 | Gen  27 | Best: 1.9958 | Mean: 1.9417 | Improvements: 1
+00:22:46 | Gen  28 | Best: 1.9958 | Mean: 1.9417 | Improvements: 0
+00:25:22 | Gen  29 | Best: 1.9958 | Mean: 1.9417 | Improvements: 0
+00:28:03 | Gen  30 | Best: 1.9958 | Mean: 1.9417 | Improvements: 0
+00:28:03 |   -> Saved checkpoint
+00:30:39 | Gen  31 | Best: 1.9958 | Mean: 1.9468 | Improvements: 2
+00:33:15 | Gen  32 | Best: 1.9958 | Mean: 1.9468 | Improvements: 0
+00:35:52 | Gen  33 | Best: 1.9958 | Mean: 1.9486 | Improvements: 1
+00:38:29 | Gen  34 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:41:04 | Gen  35 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:43:41 | Gen  36 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:46:19 | Gen  37 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:48:57 | Gen  38 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:51:35 | Gen  39 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:54:13 | Gen  40 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:54:13 |   -> Saved checkpoint
+00:56:50 | Gen  41 | Best: 1.9958 | Mean: 1.9486 | Improvements: 0
+00:59:29 | Gen  42 | Best: 1.9958 | Mean: 1.9544 | Improvements: 1
+01:02:05 | Gen  43 | Best: 1.9958 | Mean: 1.9588 | Improvements: 1
+01:04:41 | Gen  44 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:07:19 | Gen  45 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:09:55 | Gen  46 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:12:33 | Gen  47 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:15:11 | Gen  48 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:17:48 | Gen  49 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:20:26 | Gen  50 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:20:26 |   -> Saved checkpoint
+01:23:04 | Gen  51 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:25:44 | Gen  52 | Best: 1.9958 | Mean: 1.9588 | Improvements: 0
+01:28:23 | Gen  53 | Best: 1.9958 | Mean: 1.9592 | Improvements: 1
+01:31:03 | Gen  54 | Best: 1.9958 | Mean: 1.9592 | Improvements: 0
+01:33:38 | Gen  55 | Best: 1.9958 | Mean: 1.9592 | Improvements: 0
+01:36:19 | Gen  56 | Best: 1.9958 | Mean: 1.9592 | Improvements: 0
+01:39:03 | Gen  57 | Best: 1.9958 | Mean: 1.9592 | Improvements: 0
+01:41:42 | Gen  58 | Best: 1.9958 | Mean: 1.9592 | Improvements: 0
+01:44:19 | Gen  59 | Best: 1.9958 | Mean: 1.9609 | Improvements: 1
+01:46:57 | Gen  60 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+01:46:57 |   -> Saved checkpoint
+01:49:34 | Gen  61 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+01:52:11 | Gen  62 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+01:54:49 | Gen  63 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+01:57:28 | Gen  64 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:00:07 | Gen  65 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:02:46 | Gen  66 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:05:25 | Gen  67 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:08:04 | Gen  68 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:10:43 | Gen  69 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:13:21 | Gen  70 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:13:21 |   -> Saved checkpoint
+02:15:59 | Gen  71 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:18:38 | Gen  72 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:21:17 | Gen  73 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:23:55 | Gen  74 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:26:38 | Gen  75 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:29:18 | Gen  76 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:32:00 | Gen  77 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:34:38 | Gen  78 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:37:17 | Gen  79 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:39:56 | Gen  80 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:39:56 |   -> Saved checkpoint
+02:42:36 | Gen  81 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:45:13 | Gen  82 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:47:52 | Gen  83 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:50:32 | Gen  84 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:53:10 | Gen  85 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:55:49 | Gen  86 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+02:58:27 | Gen  87 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:01:06 | Gen  88 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:03:44 | Gen  89 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:06:22 | Gen  90 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:06:22 |   -> Saved checkpoint
+03:09:00 | Gen  91 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:11:37 | Gen  92 | Best: 1.9958 | Mean: 1.9609 | Improvements: 0
+03:14:15 | Gen  93 | Best: 2.0082 | Mean: 1.9681 | Improvements: 1
+03:16:51 | Gen  94 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:19:26 | Gen  95 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:22:02 | Gen  96 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:24:37 | Gen  97 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:27:16 | Gen  98 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:29:55 | Gen  99 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:32:31 | Gen 100 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:32:31 |   -> Saved checkpoint
+03:35:10 | Gen 101 | Best: 2.0082 | Mean: 1.9681 | Improvements: 0
+03:37:46 | Gen 102 | Best: 2.0082 | Mean: 1.9723 | Improvements: 1
+03:40:22 | Gen 103 | Best: 2.0082 | Mean: 1.9763 | Improvements: 1
+03:42:58 | Gen 104 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:45:35 | Gen 105 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:48:10 | Gen 106 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:50:47 | Gen 107 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:53:22 | Gen 108 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:55:58 | Gen 109 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:58:35 | Gen 110 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+03:58:35 |   -> Saved checkpoint
+04:01:13 | Gen 111 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:03:49 | Gen 112 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:06:25 | Gen 113 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:09:02 | Gen 114 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:11:37 | Gen 115 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:14:13 | Gen 116 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:16:49 | Gen 117 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:19:24 | Gen 118 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:22:01 | Gen 119 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:24:38 | Gen 120 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:24:38 |   -> Saved checkpoint
+04:27:18 | Gen 121 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:29:55 | Gen 122 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:32:31 | Gen 123 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:35:07 | Gen 124 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:37:41 | Gen 125 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:40:16 | Gen 126 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:42:49 | Gen 127 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:45:26 | Gen 128 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:48:00 | Gen 129 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:50:38 | Gen 130 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:50:38 |   -> Saved checkpoint
+04:53:15 | Gen 131 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:55:51 | Gen 132 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+04:58:27 | Gen 133 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:01:03 | Gen 134 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:03:39 | Gen 135 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:06:13 | Gen 136 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:08:49 | Gen 137 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:11:25 | Gen 138 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:14:00 | Gen 139 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:16:36 | Gen 140 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:16:36 |   -> Saved checkpoint
+05:19:12 | Gen 141 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:21:47 | Gen 142 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:24:23 | Gen 143 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:27:04 | Gen 144 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:29:39 | Gen 145 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:32:17 | Gen 146 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:34:54 | Gen 147 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:37:29 | Gen 148 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:40:05 | Gen 149 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:42:41 | Gen 150 | Best: 2.0082 | Mean: 1.9763 | Improvements: 1
+05:42:41 |   -> Saved checkpoint
+05:45:17 | Gen 151 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:47:52 | Gen 152 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:50:29 | Gen 153 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:53:06 | Gen 154 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:55:42 | Gen 155 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+05:58:16 | Gen 156 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+06:00:51 | Gen 157 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+06:03:26 | Gen 158 | Best: 2.0082 | Mean: 1.9763 | Improvements: 0
+06:06:02 | Gen 159 | Best: 2.0082 | Mean: 1.9766 | Improvements: 1
+06:08:40 | Gen 160 | Best: 2.0082 | Mean: 1.9766 | Improvements: 0
+06:08:40 |   -> Saved checkpoint
+06:11:16 | Gen 161 | Best: 2.0082 | Mean: 1.9766 | Improvements: 0
+06:13:51 | Gen 162 | Best: 2.0082 | Mean: 1.9766 | Improvements: 0
+06:16:27 | Gen 163 | Best: 2.0082 | Mean: 1.9766 | Improvements: 0
+06:19:03 | Gen 164 | Best: 2.0082 | Mean: 1.9801 | Improvements: 1
+06:21:39 | Gen 165 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:24:15 | Gen 166 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:26:58 | Gen 167 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:29:35 | Gen 168 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:32:11 | Gen 169 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:34:48 | Gen 170 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:34:48 |   -> Saved checkpoint
+06:37:24 | Gen 171 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:40:00 | Gen 172 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:42:37 | Gen 173 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:45:14 | Gen 174 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:47:47 | Gen 175 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:50:22 | Gen 176 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:52:59 | Gen 177 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:55:35 | Gen 178 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+06:58:10 | Gen 179 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:00:47 | Gen 180 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:00:47 |   -> Saved checkpoint
+07:03:22 | Gen 181 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:05:59 | Gen 182 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:08:31 | Gen 183 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:11:07 | Gen 184 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:13:39 | Gen 185 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:16:16 | Gen 186 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:18:52 | Gen 187 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:21:25 | Gen 188 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:24:01 | Gen 189 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:26:42 | Gen 190 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:26:42 |   -> Saved checkpoint
+07:29:20 | Gen 191 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:31:56 | Gen 192 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:34:35 | Gen 193 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:37:10 | Gen 194 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:39:46 | Gen 195 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:42:21 | Gen 196 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:44:57 | Gen 197 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:47:33 | Gen 198 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:50:07 | Gen 199 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:52:44 | Gen 200 | Best: 2.0082 | Mean: 1.9801 | Improvements: 0
+07:52:44 |   -> Saved checkpoint
+07:52:44 | --------------------------------------------------
+07:52:44 | Evolution complete!
+07:52:44 | Best fitness: 2.0082
+07:52:44 | Saved best_genome.npy
+07:52:44 | Saved fitness_history.npy
+07:52:44 | 
+All results saved to: results/hill_climber_20260305_224541

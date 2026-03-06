@@ -1,0 +1,6 @@
+{
+  "algorithm": "ParallelHillClimber",
+  "population_size": 10,
+  "generations": 200,
+  "timestamp": "20260305_224541"
+}
