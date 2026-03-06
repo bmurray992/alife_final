@@ -182,8 +182,8 @@ class Simulator:
             weights1.append(np.random.normal(0.0, np.sqrt(2.0 / fan_in1), (self.max_n_masses[None] * 4 + self.nn_cpg_count[None], self.nn_hidden_size[None])))
             fan_in2 = self.n_hidden[i]
             weights2.append(np.random.normal(0.0, np.sqrt(2.0 / fan_in2), (self.nn_hidden_size[None], self.max_n_springs[None])))
-        self.weights1.from_numpy(np.stack(weights1, dtype=np.float32))
-        self.weights2.from_numpy(np.stack(weights2, dtype=np.float32))
+        self.weights1.from_numpy(np.stack(weights1).astype(np.float32))
+        self.weights2.from_numpy(np.stack(weights2).astype(np.float32))
         self.biases1.from_numpy(np.zeros((self.n_sims[None], self.nn_hidden_size[None]), dtype=np.float32))
         self.biases2.from_numpy(np.zeros((self.n_sims[None], self.max_n_springs[None]), dtype=np.float32))
 

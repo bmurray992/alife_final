@@ -36,6 +36,34 @@ def voxel_to_masses(row, col):
         [row+1, col+1],
     ]
 
+def genome_to_robot(genome):
+    """Convert a genome to a mass-spring robot"""
+    mask = genome.to_mask(dim=MASK_DIM)
+    if mask is None: 
+        return None
+    
+    # Shift mask to bottom-left corner 
+    rows, cols = np.where(mask)
+    if len(rows) == 0:
+        return None 
+    
+    min_row, max_row = rows.min(), rows.max()
+    min_col, max_col = cols.min(), cols.max()
+    component = mask[min_row:max_row + 1, min_col:max_col+1]
+    new_mask = np.zeros((MASK_DIM, MASK_DIM), dtype=int)
+    component_height, component_width = component.shape
+    new_mask[MASK_DIM - component_height:MASK_DIM, 0:component_width] = component 
+    
+    masses, springs = mask_to_robot(new_mask)
+    masses = masses * SCALE
+    return { 
+        "n_masses": masses.shape[0],
+        "n_springs": springs.shape[0],
+        "masses": masses, 
+        "springs": springs,
+    }
+
+
 # Convert a binary mask to a mass-spring robot geometry
 # Each voxel is represented by 4 masses and 6 springs
 # Masses are located at the corners of the voxel
