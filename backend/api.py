@@ -8,6 +8,7 @@ Endpoints:
   GET /runs - List completed runs
   GET /runs/{run_id}/best - Get best genome from a run
   GET /runs/{run_id}/robot - Get robot topology for visualization
+  GET /runs/{run_id}/comparison - Get initial vs final genome comparison
   GET /genomes - List saved genomes with filters
   GET /genomes/{id} - Get specific genome
   POST /visualize/{run_id} - Launch physics visualizer
@@ -52,7 +53,13 @@ def startup_event():
 #CORS middleware
 app.add_middleware(
   CORSMiddleware,
-  allow_origins=["*"],
+  allow_origins=[
+    "*",
+    "https://bryan-w-murray.com",
+    "https://www.bryan-w-murray.com",
+    "http://localhost:3000",
+    "http://localhost:8000",
+  ],
   allow_credentials=True,
   allow_methods=["*"],
   allow_headers=["*"],
@@ -125,6 +132,15 @@ def run_evolution(config: EvolutionConfig):
   # Initialize with seed genomes or random
   alg.initialize(seed_genomes=seed_genomes)
 
+  # Create run directory early for initial genome save
+  run_dir = RESULTS_DIR / current_run
+  run_dir.mkdir(parents=True, exist_ok=True)
+
+  # Save initial best genome (pre-training)
+  initial_best_fitness = alg.best_fitness
+  if alg.best_genome:
+    np.save(run_dir / "initial_best_genome.npy", alg.best_genome.to_dict())
+
   # Save run to database as "running"
   db.save_run(
     run_id=current_run,
@@ -134,6 +150,17 @@ def run_evolution(config: EvolutionConfig):
     best_fitness=0.0,
     status="running"
   )
+
+  # Save initial best genome to database
+  if alg.best_genome:
+    db.save_best_genome(
+      run_id=current_run,
+      generation=0,
+      fitness=initial_best_fitness,
+      genome_dict=alg.best_genome.to_dict(),
+      phase='initial'
+    )
+    db.update_run_initial_fitness(current_run, initial_best_fitness)
 
   # Run Evolution loop, updating evolution_state each gen
   evolution_state["running"] = True
@@ -157,13 +184,19 @@ def run_evolution(config: EvolutionConfig):
         break
 
   # Save checkpoints and final results
-  run_dir.mkdir(parents=True, exist_ok=True)
   with open(run_dir / "history.json", "w") as f:
     json.dump(evolution_state["history"], f, indent=2)
 
-  # Save best genome to file
+  # Save final best genome to file and database
   if alg.best_genome:
     np.save(run_dir / "best_genome.npy", alg.best_genome.to_dict())
+    db.save_best_genome(
+      run_id=current_run,
+      generation=final_gen,
+      fitness=alg.best_fitness,
+      genome_dict=alg.best_genome.to_dict(),
+      phase='final'
+    )
 
   # Save population to database
   population = alg.get_population()
@@ -188,6 +221,11 @@ def run_evolution(config: EvolutionConfig):
 @app.get('/')
 def root():
   return {"message": "EvoSim", "version": "1.0.0"}
+
+@app.get('/health')
+def health_check():
+  """Health check endpoint for frontend status indicator."""
+  return {"status": "ok"}
 
 @app.post("/evolution/start")
 def start_evolution(config: EvolutionConfig, background_tasks: BackgroundTasks):
@@ -378,6 +416,63 @@ def get_robot_topology(run_id: str):
   except Exception as e:
     print(f"Error generating robot: {e}")
     raise HTTPException(status_code=500, detail=f"Error generating robot: {str(e)}")
+
+
+@app.get("/runs/{run_id}/comparison")
+def get_genome_comparison(run_id: str):
+  """
+  Get initial and final best genomes for comparison to show learning over time.
+  """
+  initial = db.get_best_genome_by_phase(run_id, 'initial')
+  final = db.get_best_genome_by_phase(run_id, 'final')
+
+  if not initial and not final:
+    raise HTTPException(status_code=404, detail=f"No genomes found for run {run_id}")
+
+  # Compute masks for visualization
+  initial_mask = None
+  final_mask = None
+
+  if initial and initial.get('genome_data'):
+    try:
+      genome = CPPNGenome.from_dict(initial['genome_data'])
+      mask = genome.to_mask(dim=8)
+      initial_mask = mask.tolist() if mask is not None else None
+    except Exception:
+      pass
+
+  if final and final.get('genome_data'):
+    try:
+      genome = CPPNGenome.from_dict(final['genome_data'])
+      mask = genome.to_mask(dim=8)
+      final_mask = mask.tolist() if mask is not None else None
+    except Exception:
+      pass
+
+  initial_fitness = initial['fitness'] if initial else None
+  final_fitness = final['fitness'] if final else None
+  improvement = None
+  if initial_fitness is not None and final_fitness is not None:
+    improvement = final_fitness - initial_fitness
+
+  return {
+    "run_id": run_id,
+    "initial": {
+      "fitness": initial_fitness,
+      "generation": initial['generation'] if initial else None,
+      "mask": initial_mask,
+      "genome_data": initial['genome_data'] if initial else None
+    } if initial else None,
+    "final": {
+      "fitness": final_fitness,
+      "generation": final['generation'] if final else None,
+      "mask": final_mask,
+      "genome_data": final['genome_data'] if final else None
+    } if final else None,
+    "improvement": improvement,
+    "improvement_percent": (improvement / initial_fitness * 100) if improvement and initial_fitness else None
+  }
+
 
 # ===== Genome Database Endpoints =====
 

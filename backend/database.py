@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS runs (
     population_size INTEGER,
     generations INTEGER,
     best_fitness REAL,
+    initial_best_fitness REAL,
+    final_best_fitness REAL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status TEXT DEFAULT 'completed'
 );
@@ -35,6 +37,7 @@ CREATE TABLE IF NOT EXISTS genomes (
     fitness REAL,
     genome_data TEXT NOT NULL,
     is_best BOOLEAN DEFAULT FALSE,
+    phase TEXT DEFAULT 'final',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (run_id) REFERENCES runs(run_id)
 );
@@ -43,7 +46,15 @@ CREATE TABLE IF NOT EXISTS genomes (
 CREATE INDEX IF NOT EXISTS idx_genomes_fitness ON genomes(fitness DESC);
 CREATE INDEX IF NOT EXISTS idx_genomes_run ON genomes(run_id);
 CREATE INDEX IF NOT EXISTS idx_genomes_is_best ON genomes(is_best);
+CREATE INDEX IF NOT EXISTS idx_genomes_phase ON genomes(phase);
 """
+
+# Migration queries for existing databases
+MIGRATIONS = [
+    "ALTER TABLE genomes ADD COLUMN phase TEXT DEFAULT 'final'",
+    "ALTER TABLE runs ADD COLUMN initial_best_fitness REAL",
+    "ALTER TABLE runs ADD COLUMN final_best_fitness REAL",
+]
 
 
 @contextmanager
@@ -62,9 +73,16 @@ def get_db():
 
 
 def init_db():
-    """Initialize database with schema."""
+    """Initialize database with schema and run migrations."""
     with get_db() as conn:
         conn.executescript(SCHEMA)
+        # Run migrations for existing databases
+        for migration in MIGRATIONS:
+            try:
+                conn.execute(migration)
+            except sqlite3.OperationalError:
+                # Column already exists, skip
+                pass
     print(f"Database initialized at {DB_PATH}")
 
 
@@ -94,8 +112,8 @@ def update_run_status(run_id: str, status: str, best_fitness: float = None):
     with get_db() as conn:
         if best_fitness is not None:
             conn.execute(
-                "UPDATE runs SET status = ?, best_fitness = ? WHERE run_id = ?",
-                (status, best_fitness, run_id)
+                "UPDATE runs SET status = ?, best_fitness = ?, final_best_fitness = ? WHERE run_id = ?",
+                (status, best_fitness, best_fitness, run_id)
             )
         else:
             conn.execute(
@@ -104,24 +122,72 @@ def update_run_status(run_id: str, status: str, best_fitness: float = None):
             )
 
 
+def update_run_initial_fitness(run_id: str, initial_fitness: float):
+    """Update the initial best fitness for a run."""
+    with get_db() as conn:
+        conn.execute(
+            "UPDATE runs SET initial_best_fitness = ? WHERE run_id = ?",
+            (initial_fitness, run_id)
+        )
+
+
 def save_genome(
     run_id: str,
     generation: int,
     fitness: float,
     genome_dict: Dict[str, Any],
-    is_best: bool = False
+    is_best: bool = False,
+    phase: str = 'final'
 ) -> int:
     """Save a single genome to the database. Returns genome's database ID."""
     genome_json = json.dumps(genome_dict)
     with get_db() as conn:
         cursor = conn.execute(
             """
-            INSERT INTO genomes (run_id, generation, fitness, genome_data, is_best)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO genomes (run_id, generation, fitness, genome_data, is_best, phase)
+            VALUES (?, ?, ?, ?, ?, ?)
             """,
-            (run_id, generation, fitness, genome_json, is_best)
+            (run_id, generation, fitness, genome_json, is_best, phase)
         )
         return cursor.lastrowid
+
+
+def save_best_genome(
+    run_id: str,
+    generation: int,
+    fitness: float,
+    genome_dict: Dict[str, Any],
+    phase: str = 'final'
+) -> int:
+    """Save a best genome with phase marker ('initial' or 'final')."""
+    return save_genome(
+        run_id=run_id,
+        generation=generation,
+        fitness=fitness,
+        genome_dict=genome_dict,
+        is_best=True,
+        phase=phase
+    )
+
+
+def get_best_genome_by_phase(run_id: str, phase: str) -> Optional[Dict[str, Any]]:
+    """Get the best genome for a run by phase ('initial' or 'final')."""
+    with get_db() as conn:
+        row = conn.execute(
+            """
+            SELECT * FROM genomes
+            WHERE run_id = ? AND phase = ? AND is_best = TRUE
+            ORDER BY fitness DESC
+            LIMIT 1
+            """,
+            (run_id, phase)
+        ).fetchone()
+
+        if row:
+            result = dict(row)
+            result['genome_data'] = json.loads(result['genome_data'])
+            return result
+        return None
 
 
 def save_population(
