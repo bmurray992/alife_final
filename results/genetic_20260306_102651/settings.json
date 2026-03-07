@@ -1,9 +1,0 @@
-{
-  "algorithm": "GeneticAlgorithm",
-  "population_size": 10,
-  "generations": 200,
-  "tournament_size": 3,
-  "crossover_rate": 0.7,
-  "elitism": 2,
-  "timestamp": "20260306_102651"
-}

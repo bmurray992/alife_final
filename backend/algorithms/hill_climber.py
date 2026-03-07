@@ -1,3 +1,4 @@
+from typing import List, Optional
 from .base import EvolutionAlgorithm
 
 class ParallelHillClimber(EvolutionAlgorithm):
@@ -6,16 +7,37 @@ class ParallelHillClimber(EvolutionAlgorithm):
   Each generation: mutate parent -> evaluate -> keep better one.
   """
 
-  def __init__(self, population_size: int, genome_class, evaluator): 
+  def __init__(self, population_size: int, genome_class, evaluator):
     super().__init__(population_size, genome_class, evaluator)
     self.parents = []
     self.fitnesses = []
 
-  def initialize(self):
-    """Create initial random population"""
-    self.parents = [self.genome_class() for _ in range(self.population_size)]
+  def initialize(self, seed_genomes: Optional[List] = None):
+    """Create initial population, optionally from seed genomes"""
+    if seed_genomes and len(seed_genomes) > 0:
+      # Use seed genomes (with mutations for diversity)
+      self.parents = []
+      for i in range(self.population_size):
+        if i < len(seed_genomes):
+          # Use seed genome with mutation
+          self.parents.append(seed_genomes[i].copy().mutate())
+        else:
+          # Fill remaining with random
+          self.parents.append(self.genome_class())
+    else:
+      # Random initialization
+      self.parents = [self.genome_class() for _ in range(self.population_size)]
+
     self.fitnesses = self.evaluator(self.parents)
     self._update_best()
+
+  def get_population(self) -> List:
+    """Return current population"""
+    return self.parents
+
+  def get_fitnesses(self) -> List[float]:
+    """Return current fitness values"""
+    return self.fitnesses
 
   def step(self):
     """One generation: mutate each parent, keep better"""

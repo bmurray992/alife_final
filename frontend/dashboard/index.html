@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EvoSim Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>EvoSim Dashboard</h1>
+    </header>
+    <main>
+      <!-- Evolution Controls Section -->
+      <section id="controls">
+        <h2>Evolution Controls</h2>
+        <div id="algorithm-selector">
+          <label for="alg-select">Choose an algorithm:</label>
+          <select name="alg-select" id="alg-select">
+            <option value="hill_climber">Parallel Hill Climber</option>
+            <option value="genetic">Genetic Algorithm</option>
+            <option value="afpo">AFPO</option>
+          </select>
+        </div>
+        <div class="num_input">
+          <label for="pop_size">Population Size:</label>
+          <input type="number" id="pop_size" name="pop_size" />
+          <label for="num_gens">Number of Generations:</label>
+          <input type="number" id="num_gens" name="num_gens" />
+        </div>
+        <div id="seed-selector">
+          <label for="seed-select">Seed from previous run:</label>
+          <select name="seed-select" id="seed-select">
+            <option value="">None (random initialization)</option>
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div id="start_stop">
+          <button id="start-btn">Start Evolution</button>
+          <button id="stop-btn">Stop Evolution</button>
+        </div>
+      </section>
+
+      <section id="status">
+        <h2>Current Status</h2>
+        <p id="running-status">Running: No</p>
+        <p id="alg-name">Algorithm: None</p>
+        <p id="generations">Generation: 0/0</p>
+        <p id="best-fitness">Best Fitness: 0.0000</p>
+        <progress id="evolution-progress" value="0" max="100"></progress>
+      </section>
+
+      <section id="runs">
+        <h2>Completed Runs</h2>
+        <button id="refresh-btn">Refresh</button>
+        <table id="runs-table">
+          <thead>
+            <tr>
+              <th>Run ID</th>
+              <th>Algorithm</th>
+              <th>Generations</th>
+              <th>Best Fitness</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="runs-tbody">
+            <!-- Filled dynamically with JavaScript -->
+          </tbody>
+        </table>
+      </section>
+
+      <section id="genome-viewer">
+        <h2>Best Genome</h2>
+        <div id="viewer-container">
+          <div id="mask-view">
+            <h3>Morphology (8x8 Grid)</h3>
+            <div id="mask-grid"></div>
+          </div>
+          <div id="robot-view">
+            <h3>Robot Structure</h3>
+            <canvas id="robot-canvas" width="300" height="300"></canvas>
+          </div>
+        </div>
+        <div id="genome-stats"></div>
+        <div id="viewer-actions">
+          <button id="simulate-btn" disabled>Simulate Robot</button>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

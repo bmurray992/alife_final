@@ -1,5 +1,6 @@
 # backend/algorithms/genetic.py
 import random
+from typing import List, Optional
 from .base import EvolutionAlgorithm
 
 class GeneticAlgorithm(EvolutionAlgorithm):
@@ -11,15 +12,36 @@ class GeneticAlgorithm(EvolutionAlgorithm):
     super().__init__(population_size, genome_class, evaluator)
     self.tournament_size = tournament_size
     self.crossover_rate = crossover_rate
-    self.elitism = elitism # Num best individuals to keep unchanged
+    self.elitism = elitism  # Num best individuals to keep unchanged
     self.population = []
     self.fitnesses = []
 
-  def initialize(self):
-    """Create random initial population"""
-    self.population = [self.genome_class() for _ in range(self.population_size)]
+  def initialize(self, seed_genomes: Optional[List] = None):
+    """Create initial population, optionally from seed genomes"""
+    if seed_genomes and len(seed_genomes) > 0:
+      # Use seed genomes
+      self.population = []
+      for i in range(self.population_size):
+        if i < len(seed_genomes):
+          # Use seed genome (copy to avoid shared references)
+          self.population.append(seed_genomes[i].copy())
+        else:
+          # Fill remaining with random
+          self.population.append(self.genome_class())
+    else:
+      # Random initialization
+      self.population = [self.genome_class() for _ in range(self.population_size)]
+
     self.fitnesses = self.evaluator(self.population)
     self._update_best()
+
+  def get_population(self) -> List:
+    """Return current population"""
+    return self.population
+
+  def get_fitnesses(self) -> List[float]:
+    """Return current fitness values"""
+    return self.fitnesses
 
   def _tournament_selection(self) -> int:
     """Select individual via tournament selection, return index"""

@@ -1,10 +1,11 @@
 # backend/algorithms/afpo.py
-import random 
+import random
+from typing import List, Optional
 from .base import EvolutionAlgorithm
 
 class AFPO(EvolutionAlgorithm):
   """
-  Age-Fitness Pareto Optimization 
+  Age-Fitness Pareto Optimization
   Maintains diversity by treating age and fitness as competing objectives.
   Younger individuals get a chance even if less fit
   """
@@ -14,12 +15,33 @@ class AFPO(EvolutionAlgorithm):
     self.fitnesses = []
     self.ages = []
 
-  def initialize(self):
-    """Create initial random population all age 0"""
-    self.population = [self.genome_class() for _ in range(self.population_size)]
+  def initialize(self, seed_genomes: Optional[List] = None):
+    """Create initial population, optionally from seed genomes (all age 0)"""
+    if seed_genomes and len(seed_genomes) > 0:
+      # Use seed genomes
+      self.population = []
+      for i in range(self.population_size):
+        if i < len(seed_genomes):
+          # Use seed genome with mutation for diversity
+          self.population.append(seed_genomes[i].copy().mutate())
+        else:
+          # Fill remaining with random
+          self.population.append(self.genome_class())
+    else:
+      # Random initialization
+      self.population = [self.genome_class() for _ in range(self.population_size)]
+
     self.fitnesses = self.evaluator(self.population)
     self.ages = [0] * self.population_size
     self._update_best()
+
+  def get_population(self) -> List:
+    """Return current population"""
+    return self.population
+
+  def get_fitnesses(self) -> List[float]:
+    """Return current fitness values"""
+    return self.fitnesses
 
   def _dominates(self, i: int, j: int) -> bool:
     """

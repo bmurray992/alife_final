@@ -155,7 +155,8 @@ class CPPNGenome(Genome):
     for row in range(dim):
       for col in range(dim):
         output = self.query(col, row, dim)
-        mask[row, col] = 1 if output > 0.0 else 0 
+        # Use 0.5 threshold since output node uses sigmoid (0-1 range)
+        mask[row, col] = 1 if output > 0.5 else 0 
 
     # Keep only the largest connected component to ensure connectivity
     labeled_mask, num_features = ndimage.label(mask)
